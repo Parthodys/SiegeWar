@@ -126,13 +126,10 @@ public class SiegeWarSicknessUtil {
     private static void givePlayerFullWarSicknessNow(Player player) {
         int effectDurationTicks = (int)(TimeTools.convertToTicks(TownySettings.getShortInterval() + 5));
         List<PotionEffect> potionEffects = new ArrayList<>();
-        potionEffects.add(new PotionEffect(PotionEffectType.BLINDNESS, effectDurationTicks, 4));
-        potionEffects.add(new PotionEffect(PotionEffectType.POISON, effectDurationTicks, 4));
+        potionEffects.add(new PotionEffect(PotionEffectType.CONFUSION, effectDurationTicks, 4));
+        potionEffects.add(new PotionEffect(PotionEffectType.WITHER, effectDurationTicks, 4));
         potionEffects.add(new PotionEffect(PotionEffectType.WEAKNESS, effectDurationTicks, 4));
-        potionEffects.add(new PotionEffect(PotionEffectType.SLOWNESS, effectDurationTicks, 2));
-        potionEffects.add(new PotionEffect(PotionEffectType.MINING_FATIGUE, effectDurationTicks, 2));
         player.addPotionEffects(potionEffects);
-        player.setHealth(1);
     }
 
     /**
@@ -142,6 +139,8 @@ public class SiegeWarSicknessUtil {
     private static void givePlayerSpecialWarSicknessNow(Player player) {
         final int effectDurationTicks = (int)(TimeTools.convertToTicks(TownySettings.getShortInterval() + 5));
         SiegeWar.getSiegeWar().getScheduler().run(player, ()->
+            player.addPotionEffect(new PotionEffect(PotionEffectType.CONFUSION, effectDurationTicks, 4)));
+            player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, effectDurationTicks, 4)));
             player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, effectDurationTicks, 4)));
     }
 
