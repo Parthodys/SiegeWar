@@ -236,14 +236,19 @@ public class SiegeWarTownPeacefulnessUtil {
 		double townPeacefulnessCost = SiegeWarSettings.getTownPeacefulnessCost();
 		if (townPeacefulnessCost <= 0.0)
 			return;
-		TownyAPI.getInstance().getTowns().stream()
-			.filter(SiegeWarTownPeacefulnessUtil::isTownPeaceful)
-			.filter(SiegeWarTownPeacefulnessUtil::cannotAffordPeacefulNess)
-			.forEach(SiegeWarTownPeacefulnessUtil::removePeacefulness);
 
-		TownyAPI.getInstance().getTowns().stream()
-			.filter(SiegeWarTownPeacefulnessUtil::isTownPeaceful)
-			.forEach(t-> t.getAccount().withdraw(townPeacefulnessCost, "Daily SiegeWar peaceful cost."));
+		for (Town town : TownyAPI.getInstance().getTowns()) {
+			if (isTownPeaceful(town)) {
+				if (cannotAffordPeacefulNess(town)) {
+					// Town can't afford it, remove peacefulness entirely
+					removePeacefulness(town);
+					TownyMessaging.sendPrefixedTownMessage(town, Translatable.of("msg_err_town_could_not_afford_peaceful_cost"));
+				} else {
+					// Town can afford it, withdraw the money
+					town.getAccount().withdraw(townPeacefulnessCost, "Daily SiegeWar peaceful cost.");
+				}
+			}
+		}
 	}
 
 	private static boolean cannotAffordPeacefulNess(Town town) {
@@ -251,7 +256,17 @@ public class SiegeWarTownPeacefulnessUtil {
 	}
 
 	private static void removePeacefulness(Town town) {
+		// 1. Turn off current peaceful status
 		setTownPeacefulness(town, false);
+		
+		// 2. Sync Desired status to false so it doesn't try to switch back
+		setDesiredTownPeacefulness(town, false);
+		
+		// 3. Reset any countdowns to 0
+		setTownPeacefulnessChangeCountdownDays(town, 0);
+		
+		// 4. Save the town state
+		town.save();
 	}
 
 	/*
