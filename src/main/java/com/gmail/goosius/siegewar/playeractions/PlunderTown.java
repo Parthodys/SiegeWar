@@ -92,10 +92,7 @@ public class PlunderTown {
 		boolean townHasNation = town.hasNation();
 		String townName = town.getName();
 
-		double totalPlunderAmount =
-				SiegeWarSettings.getWarSiegePlunderAmountPerPlot()
-				* town.getTownBlocks().size()
-				* SiegeWarMoneyUtil.getMoneyMultiplier(town);
+		double totalPlunderAmount = 500.0 * Math.min(15, Math.max(3, town.getResidents().size()));
 
 		//Redistribute money
 		if (SiegeWarSettings.isPlunderPaidOutOverDays()) {
