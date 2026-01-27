@@ -126,7 +126,7 @@ public class SiegeWarSicknessUtil {
     private static void givePlayerFullWarSicknessNow(Player player) {
         int effectDurationTicks = (int)(TimeTools.convertToTicks(TownySettings.getShortInterval() + 5));
         List<PotionEffect> potionEffects = new ArrayList<>();
-        potionEffects.add(new PotionEffect(PotionEffectType.CONFUSION, effectDurationTicks, 4));
+        potionEffects.add(new PotionEffect(PotionEffectType.NAUSEA, effectDurationTicks, 4));
         potionEffects.add(new PotionEffect(PotionEffectType.WITHER, effectDurationTicks, 4));
         potionEffects.add(new PotionEffect(PotionEffectType.WEAKNESS, effectDurationTicks, 4));
         player.addPotionEffects(potionEffects);
