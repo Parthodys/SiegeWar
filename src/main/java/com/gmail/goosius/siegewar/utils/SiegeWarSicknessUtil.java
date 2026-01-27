@@ -138,10 +138,11 @@ public class SiegeWarSicknessUtil {
      */
     private static void givePlayerSpecialWarSicknessNow(Player player) {
         final int effectDurationTicks = (int)(TimeTools.convertToTicks(TownySettings.getShortInterval() + 5));
-        SiegeWar.getSiegeWar().getScheduler().run(player, ()->
+        SiegeWar.getSiegeWar().getScheduler().run(player, ()-> {
             player.addPotionEffect(new PotionEffect(PotionEffectType.CONFUSION, effectDurationTicks, 4)));
             player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, effectDurationTicks, 4)));
             player.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, effectDurationTicks, 4)));
+        });
     }
 
     public static boolean isOfficialSiegeParticipant(Player player, Resident resident, Siege siege) {
