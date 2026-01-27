@@ -313,7 +313,7 @@ public class PlaceBlock {
 			StartRevoltSiege.processStartSiegeRequest(player, residentsTown, residentsNation, nearbyTownBlock, nearbyTown, bannerBlock);
 			// Replace unstable block below banner.
 			if(SiegeWarBlockUtil.isSupportBlockUnstable(bannerBlock))
-				bannerBlock.getRelative(BlockFace.DOWN).setType(Material.STONE);
+				bannerBlock.getRelative(BlockFace.DOWN).setType(Material.REDSTONE_BLOCK);
 			//Immediately remove occupation
 			TownOccupationController.removeTownOccupation(nearbyTown);
 		} else {
@@ -331,7 +331,7 @@ public class PlaceBlock {
 
 			// Replace unstable block below banner.
 			if(SiegeWarBlockUtil.isSupportBlockUnstable(bannerBlock))
-				bannerBlock.getRelative(BlockFace.DOWN).setType(Material.STONE);
+				bannerBlock.getRelative(BlockFace.DOWN).setType(Material.REDSTONE_BLOCK);
 
 			//Conquest siege
 			StartConquestSiege.processStartSiegeRequest(player, residentsTown, residentsNation, nearbyTownBlock, nearbyTown, bannerBlock);
