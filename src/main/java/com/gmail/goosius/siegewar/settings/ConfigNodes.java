@@ -72,6 +72,11 @@ public enum ConfigNodes {
 			"true",
 			"",
 			"# If true, then invasions are enabled."),
+	WAR_SIEGE_INVADE_CAPITAL_ENABLED(
+			"war.siege.switches.invade_capital_enabled",
+			"false",
+			"",
+			"# If true, then invasions of capitals are enabled."),
 	WAR_SIEGE_MILITARY_SALARY_ENABLED(
 			"war.siege.switches.military_salary_enabled",
 			"true",
@@ -257,6 +262,12 @@ public enum ConfigNodes {
 			"# A low setting will generally reduce the aggression level on the server.",
 			"# A low setting will also rebalance the system in favour of smaller nations.",
 		 	"# This is because it will prevent larger nations from conducting as many sieges as their resources would otherwise allow."),
+	WAR_SIEGE_MAX_ACTIVE_SIEGE_ATTACKS_PER_NATION_USE_LEVELS(
+		"war.siege.quantities.max_active_siege_attacks_per_nation_use_levels",
+		"false",
+		"",
+			"# When true, the above `max_active_siege_attacks_per_nation` is multiplied by the nations NationLevel number to calculate the maximum number of sieges for a nation.",
+			"# For example: if `max_active_siege_attacks_per_nation` is 3 and the nation's NationLevel is 2 then the nation in question can have up to 6 sieges."),			
 	WAR_SIEGE_SIEGECAMPS(
             "war.siege.siege_assemblies",
             "",
@@ -626,6 +637,17 @@ public enum ConfigNodes {
 			"",
 			"# Prevents players in peaceful towns from being given ranks with military-rank-permission nodes.",
 			"# It is not recommended to set this to false."),
+	PEACEFUL_TOWNS_CANNOT_MOVE_HOMEBLOCK(
+			"peaceful_towns.cannot_move_homeblock",
+			"true",
+			"",
+			"# If this is true, peaceful towns cannot move their homeblock."),
+	PEACEFUL_TOWNS_ALLOW_PEACEFUL_CAPITALS(
+			"peaceful_towns.allow_peaceful_capitals",
+			"false",
+			"",
+			"# If this is true, nation capital towns are allowed to be peaceful.",
+			"# By default, capital towns are forced to be non-peaceful."),
 
 	OCCUPIED_TOWNS(
 			"occupied_towns",
@@ -644,6 +666,13 @@ public enum ConfigNodes {
 			"",
 			"# If this value is true, then a town under occupation cannot unclaim.",
 			"#  This setting is recommended, to avoid occupation escape exploits."),
+	OCCUPIED_TOWN_BATTLE_PARTICIPATION_DISABLED(
+			"occupied_towns.occupied_town_battle_participation_disabled",
+			"true",
+			"",
+			"# SiegeWar removes military ranks from occupied residents, however mayors can still attend battle sessions, since they have permission siegewar.town.siege.battle.points. To keep this behaviour set this config setting to false.",
+			"# If this value is true, then all occupied residents (including the mayor,) cannot gain or lose points at battle sessions, regardless of whether or not they have battle points permissions.",
+			"#  This setting is recommended, to avoid occupation escape by purposeful war loss."),
 	PUNISH_NON_SIEGE_PARTICIPANTS_IN_SIEGE_ZONE(
 			"punish_non_siege_participants_in_siege_zones",
 			"",
@@ -832,6 +861,12 @@ public enum ConfigNodes {
 			"true",
 			"",
 			"# Should sessions be cancelled when there are no active sieges?"),
+	BATTLE_SESSION_SCHEDULER_ALLOWED_WEEKS(
+			"battle_session_scheduler.allowed_siege_battle_session_weeks",
+			"weekly",
+			"",
+			"# This setting allows siege battle sessions to be limited by week.",
+			"# Permitted values: weekly, odd-weeks-only, even-weeks-only"),
 	PVP_PROTECTION_OVERRIDES(
 			"pvp_protection_overrides",
 			"",

@@ -2,14 +2,14 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.gmail.goosius</groupId>
   <artifactId>SiegeWar</artifactId>
-  <version>3.2.0</version>
+  <version>3.6.1</version>
   <name>siegewar</name> <!-- Leave lower-cased -->
 
   <properties>
     <java.version>17</java.version>
     <project.bukkitAPIVersion>1.19</project.bukkitAPIVersion>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <towny.version>0.102.0.0</towny.version>
+    <towny.version>0.102.0.10</towny.version>
   </properties>
 
   <repositories>
@@ -33,6 +33,10 @@
       <id>citizens-repo</id>
       <url>https://repo.citizensnpcs.co/</url>
     </repository>
+    <repository>
+      <id>placeholderapi</id>
+      <url>https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
+    </repository>
   </repositories>
 
   <dependencies>
@@ -45,13 +49,18 @@
     <dependency>
       <groupId>com.palmergames.bukkit.towny</groupId>
       <artifactId>towny</artifactId>
-      <version>0.102.0.0</version>
+      <version>${towny.version}</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>com.github.TownyAdvanced</groupId>
+      <artifactId>TownyChat</artifactId>
+      <version>0.119</version>
+    </dependency>
+    <dependency>
+      <groupId>com.github.TownyAdvanced</groupId>
       <artifactId>Dynmap-Towny</artifactId>
-      <version>0.85</version>
+      <version>1.3.2</version>
     </dependency>
     <dependency>
       <groupId>org.jetbrains</groupId>
@@ -69,6 +78,18 @@
       <artifactId>citizensapi</artifactId>
       <version>2.0.28-SNAPSHOT</version>
       <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>me.clip</groupId>
+      <artifactId>placeholderapi</artifactId>
+      <version>2.11.6</version>
+      <scope>provided</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>net.kyori</groupId>
+          <artifactId>adventure-platform-bukkit</artifactId>
+          </exclusion>
+        </exclusions>
     </dependency>
   </dependencies>
 
@@ -93,5 +114,7 @@
   </build>
   
 </project>
+
+
 
 

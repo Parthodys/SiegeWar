@@ -20,10 +20,14 @@ import com.palmergames.bukkit.towny.scheduling.impl.BukkitTaskScheduler;
 import com.palmergames.bukkit.towny.scheduling.impl.FoliaTaskScheduler;
 import com.palmergames.bukkit.util.Colors;
 import com.palmergames.bukkit.util.Version;
+
+import me.clip.placeholderapi.expansion.PlaceholderExpansion;
+
 import com.gmail.goosius.siegewar.command.SiegeWarAdminCommand;
 import com.gmail.goosius.siegewar.command.SiegeWarCommand;
 import com.gmail.goosius.siegewar.command.SiegeWarNationSetOccupationTaxAddonCommand;
 import com.gmail.goosius.siegewar.hud.SiegeHUDManager;
+import com.gmail.goosius.siegewar.integration.PAPIPlaceholderExpansion;
 import com.gmail.goosius.siegewar.integration.dynmap.DynmapIntegration;
 import com.gmail.goosius.siegewar.listeners.SiegeWarActionListener;
 import com.gmail.goosius.siegewar.listeners.SiegeWarBukkitEventListener;
@@ -43,7 +47,7 @@ import java.nio.file.Path;
 public class SiegeWar extends JavaPlugin {
 	
 	private static SiegeWar plugin;
-	private final String requiredTownyVersion = "0.102.0.0";
+	private final String requiredTownyVersion = "0.102.0.10";
 	private static final SiegeHUDManager siegeHUDManager = new SiegeHUDManager();
 	private final Object scheduler;
 
@@ -158,6 +162,11 @@ public class SiegeWar extends JavaPlugin {
 				info("SiegeWar found Dynmap plugin, enabling Dynmap support.");
 				new DynmapIntegration(this);
 			}
+			if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+				info("SiegeWar found PlaceholderAPI plugin, enabling PAPI support.");
+				PlaceholderExpansion expansion = new PAPIPlaceholderExpansion();
+				expansion.register();
+			}
 		}
 	}
 	
@@ -168,7 +177,8 @@ public class SiegeWar extends JavaPlugin {
 			return false;
 		} else {
 			pm.registerEvents(new SiegeWarActionListener(this), this);
-			pm.registerEvents(new SiegeWarBukkitEventListener(), this);		
+			pm.registerEvents(new SiegeWarBukkitEventListener(), this);
+			pm.registerEvents(new SiegeHUDManager(), this);
 			pm.registerEvents(new SiegeWarTownyEventListener(this), this);
 			pm.registerEvents(new SiegeWarNationEventListener(), this);
 			pm.registerEvents(new SiegeWarTownEventListener(this), this);
