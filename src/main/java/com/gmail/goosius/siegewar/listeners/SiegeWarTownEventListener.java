@@ -15,6 +15,7 @@ import com.gmail.goosius.siegewar.utils.SiegeWarTownPeacefulnessUtil;
 import com.palmergames.bukkit.towny.TownyAPI;
 import com.palmergames.bukkit.towny.TownyMessaging;
 import com.palmergames.bukkit.towny.event.DeleteTownEvent;
+import com.palmergames.bukkit.towny.event.NationRangeAllowTownEvent;
 import com.palmergames.bukkit.towny.event.NewTownEvent;
 import com.palmergames.bukkit.towny.event.TownAddResidentRankEvent;
 import com.palmergames.bukkit.towny.event.TownPreAddResidentEvent;
@@ -316,5 +317,23 @@ public class SiegeWarTownEventListener implements Listener {
 
 			}
 		}
+	}
+
+	/**
+	 * Keeps an occupied town in its occupier's nation when Towny's homeblock-based
+	 * nation range check would otherwise remove it, as long as the town's homeblock
+	 * or one of its outpost chunks is within range of the occupier's capital.
+	 * Only ever un-cancels; never removes a town Towny would keep.
+	 *
+	 * @param event the nation range event
+	 */
+	@EventHandler
+	public void onNationRangeAllowTown(NationRangeAllowTownEvent event) {
+		if (!event.isCancelled())
+			return; // Towny already allows it
+		Town town = event.getTown();
+		if (TownOccupationController.isTownOccupiedByNation(event.getNation(), town)
+				&& SiegeWarDistanceUtil.isTownInRangeByHomeBlockOrOutpost(event.getNation(), town))
+			event.setCancelled(false); // keep occupied town in the occupier's nation
 	}
 }
