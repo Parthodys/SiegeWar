@@ -298,6 +298,58 @@ public class SiegeWarDistanceUtil {
 		return TownySettings.getNationProximityToCapital() > 0 && !nation.getCapital().getHomeBlock().getWorld().getName().equals(town.getHomeBlock().getWorld().getName());
 	}
 
+	/**
+	 * Throws a TownyException if the town is out of range of the given nation.
+	 * See {@link #isTownInRangeByHomeBlockOrOutpost(Nation, Town)}.
+	 *
+	 * @param nation the attacking nation
+	 * @param town   the target town
+	 * @throws TownyException thrown if the town is out of range, or the capital has no homeblock.
+	 */
+	public static void throwIfTownIsOutOfSiegeRange(Nation nation, Town town) throws TownyException {
+		if (!isTownInRangeByHomeBlockOrOutpost(nation, town))
+			throw new TownyException(Translatable.of("msg_err_town_not_close_enough_to_nation", town.getName()));
+	}
+
+	/**
+	 * Returns true if EITHER the town's homeblock OR any of its outpost chunks
+	 * is within the nation proximity range of the nation capital's homeblock (same world only).
+	 * Always true if nation proximity is disabled. False if the capital has no homeblock.
+	 *
+	 * @param nation the nation whose capital is measured from
+	 * @param town   the town to check
+	 * @return true if the town is in range
+	 */
+	public static boolean isTownInRangeByHomeBlockOrOutpost(Nation nation, Town town) {
+		double range = TownySettings.getNationProximityToCapital();
+		if (range <= 0)
+			return true;
+
+		if (!nation.hasCapital())
+			return false;
+		TownBlock capitalHomeBlock = nation.getCapital().getHomeBlockOrNull();
+		if (capitalHomeBlock == null)
+			return false;
+		String capitalWorldName = capitalHomeBlock.getWorld().getName();
+		Coord capitalCoord = capitalHomeBlock.getCoord();
+
+		// 1. Homeblock in range
+		TownBlock homeBlock = town.getHomeBlockOrNull();
+		if (homeBlock != null
+				&& homeBlock.getWorld().getName().equals(capitalWorldName)
+				&& MathUtil.distance(capitalCoord, homeBlock.getCoord()) <= range)
+			return true;
+
+		// 2. Any outpost chunk in range
+		for (TownBlock townBlock : town.getTownBlocks()) {
+			if (townBlock.isOutpost()
+					&& townBlock.getWorld().getName().equals(capitalWorldName)
+					&& MathUtil.distance(capitalCoord, townBlock.getCoord()) <= range)
+				return true;
+		}
+		return false;
+	}
+	
 	public static boolean isInANonBesiegedTown(Location location) {
 		Town town = TownyAPI.getInstance().getTown(location);
 		if(town != null && !SiegeController.hasActiveSiege(town)) {
