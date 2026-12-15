@@ -72,9 +72,7 @@ public class StartConquestSiege {
 				throw new TownyException(translator.of("msg_err_siege_war_cannot_attack_non_enemy_nation"));
 		}
 
-		SiegeWarDistanceUtil.throwIfTownIsTooFarFromNationCapitalByWorld(nationOfSiegeStarter, targetTown);
-
-		SiegeWarDistanceUtil.throwIfTownIsTooFarFromNationCapitalByDistance(nationOfSiegeStarter, targetTown);
+		SiegeWarDistanceUtil.throwIfTownIsOutOfSiegeRange(nationOfSiegeStarter, targetTown);
 
 		SiegeWarNationUtil.throwIfNationHasTooManyTowns(nationOfSiegeStarter);
 	}
