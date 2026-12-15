@@ -18,13 +18,13 @@ public class Messaging {
 	public static void sendErrorMsg(CommandSender sender, String message) {
 		//Ensure the sender is not null (i.e. is an online player who is not an npc)
         if(sender != null)
-	        sender.sendMessage(prefix + Colors.Red + message);
+	        sender.sendMessage(prefix + "\u00A74" + message);
 	}
 
 	public static void sendMsg(CommandSender sender, String message) {
         //Ensure the sender is not null (i.e. is an online player who is not an npc)
         if(sender != null)
-    		sender.sendMessage(prefix + Colors.White + message);
+    		sender.sendMessage(prefix + "\u00A7f" + message);
 	}
 	
 	public static void sendGlobalMessage(String message) {
@@ -53,13 +53,13 @@ public class Messaging {
 	public static void sendErrorMsg(CommandSender sender, Translatable message) {
 		// Ensure the sender is not null (i.e. is an online player who is not an npc)
 		if (sender != null)
-			sender.sendMessage(prefix + Colors.Red + message.forLocale(sender));
+			sender.sendMessage(prefix + "\u00A74" + message.forLocale(sender));
 	}
 
 	public static void sendMsg(CommandSender sender, Translatable message) {
 		// Ensure the sender is not null (i.e. is an online player who is not an npc)
 		if (sender != null)
-			sender.sendMessage(prefix + Colors.White + message.forLocale(sender));
+			sender.sendMessage(prefix + "\u00A7f" + message.forLocale(sender));
 	}
 	
 	public static void sendGlobalMessage(Translatable message) {
