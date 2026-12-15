@@ -130,9 +130,7 @@ public class InvadeTown {
 		if (SiegeWarSettings.isOnlyOneActionEnabled() && siege.isTownPlundered())
 			throw new TownyException(translator.of("msg_err_town_already_plundered_only_one_action"));
 
-		SiegeWarDistanceUtil.throwIfTownIsTooFarFromNationCapitalByWorld(residentsNation, targetTown);
-
-		SiegeWarDistanceUtil.throwIfTownIsTooFarFromNationCapitalByDistance(residentsNation, targetTown);
+		SiegeWarDistanceUtil.throwIfTownIsOutOfSiegeRange(residentsNation, targetTown);
 
 		SiegeWarNationUtil.throwIfNationHasTooManyTowns(residentsNation);
 	}
